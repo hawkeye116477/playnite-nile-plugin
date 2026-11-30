@@ -152,14 +152,13 @@ namespace NileLibraryNS
                 troubleshootingInformation.NileVersion = nileVersion;
                 LauncherVersionTxt.Text = nileVersion;
                 NileBinaryTxt.Text = troubleshootingInformation.NileBinary;
+                NileConfigPathTxt.Text = troubleshootingInformation.ConfigPath;
             }
             else
             {
                 troubleshootingInformation.NileVersion = "Not%20installed";
-                LauncherVersionTxt.Text = LocalizationManager.Instance.GetString(LOC.CommonLauncherNotInstalled);
-                NileBinaryTxt.Text = LocalizationManager.Instance.GetString(LOC.CommonLauncherNotInstalled);
-                CheckForNileUpdatesBtn.IsEnabled = false;
-                OpenNileBinaryBtn.IsEnabled = false;
+                NileConfigPathTxt.Text = LauncherVersionTxt.Text = NileBinaryTxt.Text = LocalizationManager.Instance.GetString(LOC.CommonLauncherNotInstalled);
+                OpenNileConfigPathBtn.IsEnabled = OpenNileBinaryBtn.IsEnabled = CheckForNileUpdatesBtn.IsEnabled = false;
             }
 
             ReportBugHyp.NavigateUri = new Uri(
@@ -416,6 +415,27 @@ namespace NileLibraryNS
                     }
                 }
             }, globalProgressOptions);
+        }
+
+        private void ChooseLauncherConfigPathBtn_Click(object sender, RoutedEventArgs e)
+        {
+            var folder = playniteAPI.Dialogs.SelectFolder(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData)));
+            if (folder != "")
+            {
+                SelectedNileConfigPathTxt.Text = folder;
+            }
+        }
+
+        private void OpenNileConfigPathBtn_Click(object sender, RoutedEventArgs e)
+        {
+            if (Directory.Exists(troubleshootingInformation.ConfigPath))
+            {
+                ProcessStarter.StartProcess(troubleshootingInformation.ConfigPath);
+            }
+            else
+            {
+                playniteAPI.Dialogs.ShowErrorMessage(LocalizationManager.Instance.GetString(LOC.CommonPathNotExistsError));
+            }
         }
     }
 }

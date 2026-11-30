@@ -28,5 +28,6 @@ namespace NileLibraryNS
         public string NileVersion { get; set; } = "";
         public string NileBinary { get; set; } = Nile.ClientExecPath;
         public string GamesInstallationPath => Nile.GamesInstallationPath;
+        public string ConfigPath => Nile.ConfigPath;
     }
 }

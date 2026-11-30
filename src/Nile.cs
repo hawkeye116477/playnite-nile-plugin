@@ -153,7 +153,37 @@ namespace NileLibraryNS
         {
             get
             {
-                var defaultConfigPath = Path.Combine(NileLibrary.Instance.GetPluginUserDataPath(), "nile_config");
+                var pluginDataPath = NileLibrary.Instance.GetPluginUserDataPath();
+                var savedSettings = NileLibrary.GetSettings();
+                var logger = LogManager.GetLogger();
+                if (savedSettings != null)
+                {
+                    var savedConfigPath = savedSettings.NileConfigPath;
+                    if (!savedConfigPath.IsNullOrWhiteSpace())
+                    {
+                        var playniteDirectoryVariable = ExpandableVariables.PlayniteDirectory;
+                        if (savedConfigPath.Contains(playniteDirectoryVariable))
+                        {
+                            var playniteAPI = API.Instance;
+                            savedConfigPath = savedConfigPath.Replace(playniteDirectoryVariable, playniteAPI.Paths.ApplicationPath);
+                        }
+                        var pluginDataDirVariable = "{PluginDataDir}";
+                        if (savedConfigPath.Contains(pluginDataDirVariable))
+                        {
+                            savedConfigPath = savedConfigPath.Replace(pluginDataDirVariable, pluginDataPath);
+                        }
+                        try
+                        {
+                            Directory.CreateDirectory(savedConfigPath);
+                            return savedConfigPath;
+                        }
+                        catch (Exception ex)
+                        {
+                            logger.Warn(ex, $"Invalid config path at settings: {savedConfigPath}");
+                        }
+                    }
+                }
+                var defaultConfigPath = Path.Combine(pluginDataPath, "nile_config");
                 var configPath = "";
                 var envNileConfigPath = Environment.GetEnvironmentVariable("NILE_CONFIG_PATH");
                 if (!envNileConfigPath.IsNullOrWhiteSpace())
@@ -165,7 +195,6 @@ namespace NileLibraryNS
                     }
                     catch (Exception ex)
                     {
-                        var logger = LogManager.GetLogger();
                         logger.Warn(ex, $"Invalid path in NILE_CONFIG_PATH variable: {envNileConfigPath}");
                     }
                 }

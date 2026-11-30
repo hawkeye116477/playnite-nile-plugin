@@ -16,6 +16,7 @@ namespace NileLibraryNS
         public bool StartGamesWithoutLauncher { get; set; } = false;
         public string GamesInstallationPath { get; set; } = "";
         public string SelectedNilePath { get; set; } = "";
+        public string NileConfigPath { get; set; }
         public int MaxWorkers { get; set; } = 0;
         public bool UnattendedInstall { get; set; } = false;
         public ClearCacheTime AutoClearCache { get; set; } = ClearCacheTime.Never;
