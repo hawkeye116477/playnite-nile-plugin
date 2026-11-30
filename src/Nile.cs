@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Net.Http;
@@ -122,7 +123,12 @@ namespace NileLibraryNS
 
         public static void StartClient()
         {
-            ProcessStarter.StartProcess("cmd", $"/K \"{ClientExecPath}\" -h", Path.GetDirectoryName(ClientExecPath));
+            var cmd = new ProcessStartInfo
+            {
+                FileName = "cmd",
+                Arguments = $"/K \"{ClientExecPath}\" -h"
+            };
+            ProcessStarterExtensions.StartProcess(cmd, GetDefaultEnvironmentVariables());
         }
 
         public static GameConfiguration GetGameConfiguration(string gameDir)
