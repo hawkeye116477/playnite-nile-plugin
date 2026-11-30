@@ -232,7 +232,7 @@ namespace NileLibraryNS
                             var loginFileInfo = new FileInfo(loginFile);
                             if (loginFileInfo.Exists && loginFileInfo.LastWriteTime > loginLastWrite && loginFileInfo.Length > 2)
                             {
-                                loginLastWrite = installedFileInfo.LastWriteTime;
+                                loginLastWrite = loginFileInfo.LastWriteTime;
                                 loginConfigPath = singleConfigPath;
                             }
                         }
