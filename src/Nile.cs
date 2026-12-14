@@ -123,12 +123,16 @@ namespace NileLibraryNS
 
         public static void StartClient()
         {
-            var cmd = new ProcessStartInfo
+            if (!ClientExecPath.IsNullOrEmpty())
             {
-                FileName = "cmd",
-                Arguments = $"/K \"{ClientExecPath}\" -h"
-            };
-            ProcessStarterExtensions.StartProcess(cmd, GetDefaultEnvironmentVariables());
+                var cmd = new ProcessStartInfo
+                {
+                    FileName = "cmd",
+                    WorkingDirectory = Path.GetDirectoryName(ClientExecPath),
+                    Arguments = $"/K \"{ClientExecPath}\" -h"
+                };
+                ProcessStarterExtensions.StartProcess(cmd, GetDefaultEnvironmentVariables());
+            }
         }
 
         public static GameConfiguration GetGameConfiguration(string gameDir)
