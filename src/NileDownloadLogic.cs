@@ -270,13 +270,13 @@ namespace NileLibraryNS
                             var elapsedMatch = Regex.Match(stdErr.Text, @"Running for: (\d\d:\d\d:\d\d)");
                             if (elapsedMatch.Length >= 2)
                             {
-                                downloadTask.elapsed = TimeSpan.Parse(elapsedMatch.Groups[1].Value);
+                                downloadTask.elapsed = elapsedMatch.Groups[1].Value.ToTimeSpan();
                             }
 
                             var ETAMatch = Regex.Match(stdErr.Text, @"ETA: (\d\d:\d\d:\d\d)");
                             if (ETAMatch.Length >= 2)
                             {
-                                downloadTask.eta = TimeSpan.Parse(ETAMatch.Groups[1].Value);
+                                downloadTask.eta = ETAMatch.Groups[1].Value.ToTimeSpan();
                             }
 
                             var downloadedMatch = Regex.Match(stdErr.Text, @"Downloaded: (\S+) (\wiB)");
