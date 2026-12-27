@@ -83,7 +83,7 @@ namespace NileLibraryNS
                     LocalizationManager.Instance.GetString(LOC.CommonSignOut), MessageBoxButton.YesNo);
                 if (answer == MessageBoxResult.Yes)
                 {
-                    clientApi.LogOut();
+                    await clientApi.LogOut();
                     UpdateAuthStatus();
                 }
                 else

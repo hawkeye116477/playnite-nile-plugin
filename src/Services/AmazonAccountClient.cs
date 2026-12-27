@@ -37,7 +37,7 @@ namespace NileLibraryNS.Services
             userInfoPath = Nile.UserInfoPath;
         }
 
-        public void LogOut()
+        public async Task LogOut()
         {
             using var webView = library.PlayniteApi.WebViews.CreateView(new WebViewSettings
             {
@@ -49,6 +49,29 @@ namespace NileLibraryNS.Services
             if (!nileUserInfo.user_id.IsNullOrEmpty())
             {
                 var tokensPath = Path.Combine(Nile.ConfigPath, $"{Helpers.GetMD5(nileUserInfo.user_id)}.enc");
+                var request = new HttpRequestMessage(HttpMethod.Post, @"https://api.amazon.com/auth/deregister");
+                request.Headers.Add("User-Agent", "AGSLauncher/1.0.0");
+                var tokens = LoadTokens();
+                request.Headers.Add("Authorization", "bearer " + tokens.tokens.bearer.access_token);
+                request.Headers.Add("Accept", "application/json");
+                var reqData = new DeregisterRequest
+                {
+                    request_metadata = new DeregisterRequest.RequestMetadata
+                    {
+                        app_name = "AGSLauncher for Windows",
+                        app_version = "1.0.0"
+                    }
+                };
+                request.Content = new StringContent(Serialization.ToJson(reqData, true), Encoding.UTF8, "application/json");
+                try
+                {
+                    using var deregisterResponse = await httpClient.SendAsync(request);
+                    deregisterResponse.EnsureSuccessStatusCode();
+                }
+                catch (Exception ex)
+                {
+                    logger.Error(ex, "Failed to deregister device.");
+                }
                 FileSystem.DeleteFile(tokensPath);
                 FileSystem.DeleteFile(Nile.UserInfoPath);
             }

@@ -114,4 +114,14 @@ namespace NileLibraryNS.Models
         public string app_name;
         public string app_version;
     }
+
+    public class DeregisterRequest
+    {
+        public RequestMetadata request_metadata;
+        public class RequestMetadata
+        {
+            public string app_name;
+            public string app_version;
+        }
+    }
 }
