@@ -95,6 +95,6 @@ def download_translations(main_path, main_ftl, list_ftl=[], update_active_list=T
             if percent >= 75:
                 active_languages.append(locale)
 
-        with open(pj(script_path, "config", "activeLanguages.txt"), 'w', encoding='utf-8') as active_languages_txt:
+        with open(pj(main_path, "make_scripts", "config", "activeLanguages.txt"), 'w', encoding='utf-8') as active_languages_txt:
             for active_language in active_languages:
                 active_languages_txt.write(f"{active_language}\n")
